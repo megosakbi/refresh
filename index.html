@@ -39,15 +39,15 @@ function displayGames(games){
   rail.replaceChildren();cases.replaceChildren();gallery.replaceChildren();wall.replaceChildren();
   games.forEach(g=>observed.set(g.place,Math.max(observed.get(g.place)||0,g.playing)));
   const fmt=n=>n.toLocaleString('en-US');
-  const top=Math.max(...games.map(g=>Math.round(g.visits*0.05)));
+  const top=Math.max(...games.map(g=>Math.round(g.visits*0.008)));
   for(const [id,n] of Object.entries({active:games.reduce((n,g)=>n+g.playing,0),visits:games.reduce((n,g)=>n+g.visits,0),tracked:games.length})){const el=document.getElementById(id);el.dataset.number=n;el.textContent=fmt(n);}
   count.textContent=games.length+' games';
   for(let i=0;i<36;i++){const img=makeImage(games[i%games.length]);img.alt='';wall.append(img)}
   games.forEach((g,index)=>{
     const url='https://www.roblox.com/games/'+g.place;
     const card=node('a','game');card.href=url;const info=node('div','info');info.append(node('strong','',g.name),node('small','',fmt(g.playing)+' playing · '+fmt(g.visits)+' visits'));card.append(makeImage(g),info);gallery.append(card);
-    if(index<6){const slide=node('a','slide');slide.href=url;const caption=node('div','');caption.append(node('h3','',g.name),node('b','',fmt(Math.round(g.visits*0.05))),node('small','',' visit-based target (5%)'));slide.append(makeImage(g),caption);rail.append(slide)}
-    if(index<3){const detail=node('article','case'),img=makeImage(g);img.className='case-img';const body=node('div','');const bar=node('progress','');bar.max=top||1;bar.value=Math.round(g.visits*0.05);bar.setAttribute('aria-label','Visit-based peak CCU target relative to the largest target');bar.style.cssText='width:100%;margin-top:20px;accent-color:#437fff';body.append(node('h3','',g.name),node('strong','','Peak CCU target: '+fmt(Math.round(g.visits*0.05))),node('small','','5% of '+fmt(g.visits)+' visits · not measured peak CCU'),bar);detail.append(img,body);cases.append(detail)}
+    if(index<6){const slide=node('a','slide');slide.href=url;const caption=node('div','');caption.append(node('h3','',g.name),node('b','',fmt(Math.round(g.visits*0.008))),node('small','',' visit-based target (0.8%)'));slide.append(makeImage(g),caption);rail.append(slide)}
+    if(index<3){const detail=node('article','case'),img=makeImage(g);img.className='case-img';const body=node('div','');const bar=node('progress','');bar.max=top||1;bar.value=Math.round(g.visits*0.008);bar.setAttribute('aria-label','Visit-based peak CCU target relative to the largest target');bar.style.cssText='width:100%;margin-top:20px;accent-color:#437fff';body.append(node('h3','',g.name),node('strong','','Peak CCU target: '+fmt(Math.round(g.visits*0.008))),node('small','','0.8% of '+fmt(g.visits)+' visits · not measured peak CCU'),bar);detail.append(img,body);cases.append(detail)}
   });
   document.querySelector('.service-art').src=games[0].image;
 }
